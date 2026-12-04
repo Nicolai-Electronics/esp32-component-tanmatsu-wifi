@@ -5,3 +5,4 @@
 
 bool      wifi_remote_get_initialized(void);
 esp_err_t wifi_remote_initialize(void);
+esp_err_t wifi_remote_deinitialize(void);

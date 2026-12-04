@@ -51,6 +51,17 @@ esp_err_t wifi_remote_initialize(void) {
     return ESP_OK;
 }
 
+esp_err_t wifi_remote_deinitialize(void) {
+    if (!initialized) {
+        return ESP_OK;
+    }
+
+    ESP_LOGW(TAG, "Stopping ESP hosted...\r\n");
+    esp_hosted_deinit();
+    initialized = false;
+    return ESP_OK;
+}
+
 #elif defined(CONFIG_IDF_TARGET_ESP32P4)
 /// Generic implementation for ESP32-P4 targets
 #include <string.h>
@@ -73,6 +84,17 @@ esp_err_t wifi_remote_initialize(void) {
     return ESP_OK;
 }
 
+esp_err_t wifi_remote_deinitialize(void) {
+    if (!initialized) {
+        return ESP_OK;
+    }
+
+    ESP_LOGW(TAG, "Stopping ESP hosted...\r\n");
+    esp_hosted_deinit();
+    initialized = false;
+    return ESP_OK;
+}
+
 #else
 /// Generic stub implementation for all devices using an ESP32 with built-in WiFi radio
 
@@ -80,6 +102,11 @@ esp_err_t wifi_remote_initialize(void) {
 
 esp_err_t wifi_remote_initialize(void) {
     initialized = true;
+    return ESP_OK;
+}
+
+esp_err_t wifi_remote_deinitialize(void) {
+    initialized = false;
     return ESP_OK;
 }
 
